@@ -20,7 +20,7 @@ The identity of the monitor.
 
 | Field | Description |
 |-------|-------------|
-| **Symbol** | The icon for the monitor. Click it to choose a different one from the symbol picker; it appears in the main view, History view, and (optionally) the menu bar. |
+| **Symbol** | The icon of the monitor. It shows in the main window, the History window and, if you choose, the menu bar. Click it to choose a symbol. When the monitor's host has a [company logo](/user-guide/settings/display/#company-logos), the icon has a small arrow and opens a menu: **Company Logo** shows the logo, and **Symbol…** opens the symbol picker. |
 | **Name** | The description PeakHour uses to refer to this monitor throughout the app. Set something meaningful. |
 | **Dashboard role** | A pill showing which [Internet Dashboard](/user-guide/main-view/internet-dashboard/) hop this monitor is designated as (for example, **This Mac to Router**), if any. See [Designating a Monitor](/user-guide/settings/monitors-settings/#designating-a-monitor-for-the-internet-dashboard). |
 | **Edit…** | Opens the [Configuration Assistant](/user-guide/configuration-assistant/configuration-assistant-latency/) to change what's measured. |
@@ -67,33 +67,44 @@ Adjusts what PeakHour treats as 'normal' (minimum) latency — the baseline for 
 
 ## CSV Logging
 
-Logs average latency to a CSV file you can open in Numbers, Excel, or similar.
-
-**Log to file** — enable logging and choose the **Log Directory**. Because of app sandboxing, you must click **Choose…** to grant PeakHour permission to write there. **Reveal** opens that folder in Finder.
-
-**Frequency**
+Logs the latency of the monitor to CSV files that you can open in Numbers, Excel or a similar app.
 
 | Setting | Description |
 |---------|-------------|
-| **Write Every** | How often a new record (line) is written. |
-| **Rotate Every** | How often a new log file is started. |
+| **Enable Logging** | Turns CSV logging on for this monitor. |
+| **Log Directory** | The folder of the CSV files. It reads **Not set** until you choose one. |
+| **Issue** | Shows only when PeakHour can't write the file, for example **No folder chosen**. See [CSV logging writes no file](/troubleshooting/common-issues/csv-logging-problems/). |
+| **Choose…** | Chooses the folder. Because of app sandboxing, PeakHour can write only to a folder that you choose here. |
+| **Reveal** | Opens the folder in Finder. |
+| **Log State Changes** | Also writes a row when the state of the monitor changes, with a **Message**. See [State changes](#state-changes). |
+| **Write Every** | How often PeakHour writes a row: **1 minute**, **5 minutes**, **15 minutes**, **30 minutes** or **1 hour**. The rows land on the clock, for example at :00, :15, :30 and :45. |
+| **Rotate Every** | How often PeakHour starts a new file: **Never**, **Hourly**, **Daily**, **Weekly**, **Monthly** or **Yearly**. |
 
-**Log filename** — files are stored in the **Log Directory** with a name based on the rotation frequency:
+The folder is for this Mac only. Your monitors sync with [iCloud](/user-guide/settings/icloud/), but on each Mac you choose the folder again.
 
-| Rotation | Filename |
-|----------|----------|
-| Hourly | `<Description> YY-MM-DD HH:MM.csv` |
-| Daily | `<Description> YY-MM-DD.csv` |
-| Weekly | `<Description> YY-MM-DD w.csv` (`w` = week number) |
-| Monthly | `<Description> YY-MM.csv` |
-| Yearly | `<Description> YYYY.csv` |
+**File names** — each file has the name of the monitor, then a date that depends on **Rotate Every**. Characters other than letters and numbers in the name become spaces.
 
-where `<Description>` is the monitor's name.
+| Rotate Every | File name |
+|--------------|-----------|
+| Never | `<Name>.csv` |
+| Hourly | `<Name> 2026-11-29 14-00.csv` |
+| Daily | `<Name> 2026-11-29.csv` |
+| Weekly | `<Name> 2026 48.csv` (the year, then the number of the week) |
+| Monthly | `<Name> 2026-11.csv` |
+| Yearly | `<Name> 2026.csv` |
 
-**Log format** — each row contains:
+**Columns** — each row has:
 
-| Field | Description |
-|-------|-------------|
-| **Date/Time** | The entry's date and time in your local format. |
-| **Target** | The monitor's description. |
-| **Average Response Time (ms)** | The average latency over the period. |
+| Column | Description |
+|--------|-------------|
+| **Date/Time** | The date and time of the row, in your local format. |
+| **Target** | The name of the monitor. |
+| **Average Response Time (ms)** | The average latency since the last row. It is empty when no reply came. |
+| **Average Packet Loss (%)** | The average packet loss since the last row. |
+| **Message** | A state change, when **Log State Changes** is on. Otherwise empty. |
+
+### State changes
+
+With **Log State Changes** on, PeakHour writes a row each time the state of the monitor changes. The **Message** column says what happened: *PeakHour started*, *PeakHour stopped*, *Mac went to sleep*, *Mac woke from sleep*, *Destination is reachable* or *Destination is unreachable*.
+
+With it off, PeakHour still writes the row of the current interval when your Mac goes to sleep or PeakHour quits.

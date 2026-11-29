@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-description: "Configure PeakHour's Internet Dashboard: the Internet sites it pings, speed tests, ISP lookup, your Internet plan, the Advisor and notifications."
+description: "Configure PeakHour's Internet Dashboard: the Internet sites it pings, speed tests, Provider Lookup, your Internet plan and the AI Advisor."
 sidebar:
   order: 23
 ---
@@ -155,21 +155,7 @@ Without Private Cloud Compute, the AI Advisor runs entirely on your Mac. With it
 
 ## Notifications
 
-Send a macOS notification when your connection has a problem. All three switches are off by default.
-
-- **Router becomes unreachable** — notifies you when your router stops responding, and again when it recovers.
-- **Internet becomes unreachable** — notifies you when more than half of your [Internet sites](#internet-sites) stop responding, and again when they recover. One failing site of three or more never sends it.
-- **Wi-Fi issues** — *Weak signal, interference or slow link.* Notifies you when your Mac's Wi-Fi has a problem that lasts 2 minutes.
-
-**Wi-Fi issues** watches for three problems, while the Wi-Fi carries your Mac's traffic:
-
-| Notification | When |
-|--------------|------|
-| **Weak Wi-Fi signal** | The signal is below −75 dBm. |
-| **Wi-Fi interference** | The signal-to-noise ratio is under 20 dB. |
-| **Slow Wi-Fi link** | The Tx rate of the Wi-Fi link is under 50 Mb/s. |
-
-PeakHour sends at most one notification in 30 minutes for each problem. Wi-Fi issues works with the AI Advisor off. For steps that help, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/).
+The notification switches have their own pane since PeakHour 6.3: **Settings → Notifications**, under **Dashboard** in the sidebar. See [Notifications](/user-guide/settings/notifications/).
 
 ## Visual Effects
 

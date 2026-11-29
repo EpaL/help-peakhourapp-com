@@ -1,6 +1,6 @@
 ---
 title: "Display"
-description: "Display settings: the sections of the main window, the refresh interval, bandwidth units, monitor layout, colors, congestion thresholds and appearance."
+description: "Display settings: the sections of the main window, the refresh interval, bandwidth units, company logos, monitor layout, colors, congestion thresholds and appearance."
 sidebar:
   order: 24
 status: reviewed
@@ -48,6 +48,24 @@ Your layout syncs with [iCloud](/user-guide/settings/icloud/).
 | **Summary Bar** | Whether the summary (current readings) appears above or below the graph. |
 | **Graph Smoothing** | Applies a rolling average to smooth out irregularities. Higher settings make the graph smoother but slower to reflect changes; lower settings make it more responsive but more jagged. |
 | **Fuel Gauges** | Displays a bar behind the bandwidth numbers showing the current speed relative to the device's maximum bandwidth, when that's known. |
+| **Company logos** | Shows the company logo of a monitor's host in place of its symbol. On by default. See [Company logos](#company-logos). |
+
+### Company logos
+
+With **Company logos** on, a monitor whose host is a public web name shows the logo of that company in place of its symbol. For example, a latency monitor to `zoom.us` shows the Zoom logo. The logos show:
+
+- on the monitor cards in the main window;
+- in [Settings → Monitors](/user-guide/settings/monitors-settings/), in the list and at the top of the monitor's settings;
+- in the [Internet Sites](/user-guide/settings/dashboard/#internet-sites) list of **Settings → Dashboard**;
+- in the sidebar and the charts of the [History window](/user-guide/history-view/).
+
+PeakHour looks for a logo for the host of a latency monitor, the address of a [Web Response](/user-guide/main-view/web-response-monitor/) monitor, and the host of a router monitor. A monitor with an IP address, a name with one part such as `router`, or a local name such as `nas.local` keeps its symbol, and its name is never sent. A Wi-Fi Signal monitor keeps its symbol.
+
+To keep the symbol on one monitor, select the monitor in **Settings → Monitors**, click its icon, then choose **Symbol…**. Choose **Company Logo** to show the logo again. A symbol that you chose before PeakHour 6.3 stays.
+
+The logos need **Provider Lookup**. While it is off, the switch is grey and reads **Needs Provider Lookup**. For what the logo service receives, see [Provider Lookup](/user-guide/settings/isp-information/#what-goes-where). The setting syncs with [iCloud](/user-guide/settings/icloud/).
+
+The map of the [PeakHour Advisor](/user-guide/advisor/the-internet/#the-map) shows the logos of the sites too. The map needs only Provider Lookup, not this setting.
 
 ## Monitor Layout
 
@@ -78,7 +96,7 @@ The colors used to indicate latency on Latency Monitor graphs, blended as a grad
 | **Normal** | Good latency — at or near a monitor's measured minimum. |
 | **Slight Congestion** | Mild congestion. |
 | **Heavy Congestion** | Significant congestion. |
-| **Packet Loss** | The color of the packet-loss line in the [History view](/user-guide/history-view/), which shows the percentage of packets lost in each period. It isn't shown on the live monitor graph. |
+| **Packet Loss** | The color of the packet-loss line in the [History window](/user-guide/history-view/), which shows the percentage of packets lost in each period. It isn't shown on the live monitor graph. |
 
 Click **Reset Colors…** to restore the defaults.
 
