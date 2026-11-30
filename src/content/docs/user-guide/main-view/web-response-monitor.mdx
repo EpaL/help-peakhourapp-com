@@ -93,6 +93,17 @@ Select the monitor in [Settings → Monitors](/user-guide/settings/monitors-sett
 
 The **Web Response** section of its settings shows the **Address**, the **Interval**, the **Download** mode and the **Data** for each day. Change **Interval** and **Download** there. The change applies at the next request. Once the monitor runs, the **Data** estimate uses the size of its real requests.
 
+### Notifications
+
+The **Web Response** section also has two switches:
+
+| Switch | Notifies you when |
+|--------|-------------------|
+| **Notify on Reachability Change** | The site does not serve the page, and again when it serves the page again. A failed request, **HTTP 403** and **HTTP 503** count as a failure. |
+| **Notify When Slow** | The time to the first byte is above the **Threshold** for 3 requests in a row, and again after 3 requests at or below it. The default threshold is 1,000 ms. A failed request does not count. |
+
+Both switches are off by default. A paused request in Low Data Mode, or a request while your Mac has no network, sends no notification. [Settings → Notifications](/user-guide/settings/notifications/#monitors) lists each monitor with a notification on.
+
 To change the address or the name, click **Edit…**. The setup page opens in a sheet. Click **Save** to keep the changes.
 
 To remove the monitor, select it and click **-**. This also deletes its history.
