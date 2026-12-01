@@ -110,7 +110,41 @@ test('every generated rule resolves to the new host', () => {
     assert.equal(status, 301);
   }
   assert.equal(Object.keys(EXACT).length, 162);
-  assert.equal(PREFIX.length, 50);
+  assert.equal(PREFIX.length, 51);
+});
+
+test('_redirects keeps every static rule ahead of the splat rules', async () => {
+  // Pages counts every rule after the first splat against its 100-rule
+  // dynamic limit and drops the rest without an error (INF-1030).
+  const { readFile } = await import('node:fs/promises');
+  const text = await readFile(new URL('../../public/_redirects', import.meta.url), 'utf8');
+  const froms = text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split(/\s+/)[0]);
+  const firstSplat = froms.findIndex((from) => from.endsWith('/*'));
+  const afterSplat = froms.slice(firstSplat);
+  assert.deepEqual(afterSplat.filter((from) => !from.endsWith('/*')), []);
+  assert.ok(afterSplat.length <= 100, `${afterSplat.length} dynamic rules`);
+});
+
+test('the old FAQ URLs that AI answers cite redirect to the new FAQ', () => {
+  // Cited by Claude in the INF-1027 audit; all three were 404 on the new host.
+  for (const [from, to] of [
+    ['monitoring-compatibility/bandwidth-monitoring-faq/', 'monitoring-compatibility/bandwidth-monitoring-faq/'],
+    ['monitoring-compatibility/can-peakhour-monitor-my-router-wifi-access-point-server-nas-etc/', 'monitoring-compatibility/what-devices-can-peakhour-monitor/'],
+    ['monitoring-compatibility/can-peakhour-monitor-the-usage-of-individual-computers-devices/', 'monitoring-compatibility/monitor-individual-devices/'],
+  ]) {
+    assert.equal(
+      target(`${OLD}/troubleshooting/frequently-asked-questions-faq/${from}`).url,
+      `${NEW}/troubleshooting/faq/${to}`,
+    );
+  }
+  assert.equal(
+    target(`${OLD}/troubleshooting/frequently-asked-questions-faq/some-page-we-never-mapped/`).url,
+    `${NEW}/troubleshooting/faq/`,
+  );
 });
 
 test('no rule redirects to itself on the old host', () => {
