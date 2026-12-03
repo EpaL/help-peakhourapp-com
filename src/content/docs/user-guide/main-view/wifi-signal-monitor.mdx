@@ -1,6 +1,6 @@
 ---
 title: "Wi-Fi Signal Monitor"
-description: "The Wi-Fi Signal monitor graphs the Tx rate, the SNR and the signal strength of your Mac's Wi-Fi, keeps their history, and shows when the Wi-Fi drops."
+description: "The Wi-Fi Signal monitor graphs the Tx rate, the SNR and the signal strength of your Mac's Wi-Fi, keeps their history with the access point, and shows when the Wi-Fi drops."
 sidebar:
   order: 8
 ---
@@ -56,11 +56,13 @@ While your Mac sleeps, PeakHour reads no values. After a wake, the time of the s
 
 ## History and CSV export
 
-The Wi-Fi Signal monitor keeps its history, as a bandwidth or latency monitor does. To open it:
+The Wi-Fi Signal monitor keeps its history, as a bandwidth or latency monitor does. To open it in the [History window](/user-guide/history-view/):
 
 - double-click the graph;
 - or click **Show History** in the graph toolbar;
 - or click **Browse History** in the header of the [Monitors](/user-guide/main-view/monitors/#section-header) section, and choose the monitor.
+
+In the sidebar of the History window, the monitor is in the **Wi-Fi and Web** group.
 
 <div class="img-lg">
 
@@ -68,9 +70,15 @@ The Wi-Fi Signal monitor keeps its history, as a bandwidth or latency monitor do
 
 </div>
 
-The History view shows each series as a line, its average, with a light band for its lowest and highest value in each period. Click a series in the legend to hide or show it. A period with no data is hatched. For the controls, see [History View](/user-guide/history-view/#wi-fi-signal-monitors).
+The chart shows each series as a line, its average, with a light band for its lowest and highest value in each period. Click a series in the legend to hide or show it. A period with no data is hatched. For the controls, see [History Window](/user-guide/history-view/#wi-fi-signal-monitors).
 
-To export the history, click **Export** in the History view. The CSV file has a **Date** column, then the average, the minimum and the maximum of each series, for example **Tx Rate Avg (Mb/s)**.
+### The access point in the history
+
+A strip above the chart shows the Wi-Fi network and the access point of each period, for example **Home › TV Room**. A line marks each move to another access point. Hover over the chart to see the access point of a period, or **Home › TV Room → Study** when your Mac moved. Use it on a mesh network to see whether a drop in the signal came with a move.
+
+The name is the name that you gave the access point in the [This Mac card](/user-guide/main-view/internet-dashboard/#this-mac), or the name that PeakHour found. Otherwise, the strip shows its hardware address. The strip needs Location Services for PeakHour. See [The access point](/user-guide/history-view/#the-access-point).
+
+To export the history, choose **Export CSV…** in the History window. The CSV file has a **Date** column, then the average, the minimum and the maximum of each series, for example **Tx Rate Avg (Mb/s)**. When the history has access points, an **Access Point** column follows, for example **Home › TV Room**.
 
 ## Settings
 
@@ -87,5 +95,5 @@ To remove the monitor, select it and click **-**. This also deletes its history.
 [PeakHour Remote](/user-guide/settings/remote/#monitors) shows the Wi-Fi Signal monitor on its **Monitors** tab, with the value of each series and a graph of the last minute.
 
 :::tip
-For what to do about a weak signal, interference or a slow link, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/). To get a notification about these problems, turn on **Wi-Fi issues** in [Settings → Dashboard → Notifications](/user-guide/settings/dashboard/#notifications).
+For what to do about a weak signal, interference or a slow link, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/). To get a notification about these problems, turn on **Wi-Fi issues** in [Settings → Notifications](/user-guide/settings/notifications/#wi-fi-issues). On a network with more than one access point, turn on [Stronger access point nearby](/user-guide/settings/notifications/#stronger-access-point-nearby) too.
 :::

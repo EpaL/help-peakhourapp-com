@@ -1,0 +1,58 @@
+---
+title: "What's new in PeakHour 6.3"
+description: "What's new in PeakHour 6.3: one History window for many monitors, the Web Response monitor, a stronger access point notification, company logos and a Notifications pane."
+sidebar:
+  label: What's new in 6.3
+---
+
+PeakHour 6.3 runs on macOS 14.6 and later. The [PeakHour Advisor](/user-guide/advisor/) needs macOS 26 or later.
+
+## History window
+
+- **One window for many monitors.** The History window shows the charts of up to 8 monitors, one under the other, with one period and one time axis. Select a monitor in the sidebar to add its chart. See [History Window](/user-guide/history-view/).
+- **One crosshair.** Hover over a chart, and a line marks the same time on every chart. Each chart shows its values at that time.
+- **A menu for each chart.** **Export CSV…**, **Monitor Settings…**, **Move Up**, **Move Down** and **Remove from History**. See [The charts](/user-guide/history-view/#the-charts).
+- **Drag to reorder.** Drag the header of a chart up or down to change the order. See [Change the order of the charts](/user-guide/history-view/#change-the-order-of-the-charts).
+- **The window remembers.** It keeps its charts, its period and its level of detail. If it is open when you quit, it opens again at the next launch.
+- **The old way.** To give each monitor its own History window, turn on **Open each History in its own window** in [Settings → General](/user-guide/settings/general/).
+
+## Web Response monitor
+
+- **A new monitor.** Measure how fast a web site answers: the **DNS** lookup, the **Connect**, the **TLS** handshake and the wait for the **First byte**. Choose **Web Response** on **Choose Monitor Type**. See [Web Response Monitor](/user-guide/main-view/web-response-monitor/).
+- **A slow network or a slow server.** The phases show where the time goes.
+- **Light on data.** By default, PeakHour downloads only the headers, every 5 minutes. The setup page shows the data for each day. In Low Data Mode, the monitor pauses.
+- **Clear status.** **HTTP 403** and **HTTP 503** are a warning, other errors and failed requests are an error. See [The status of a request](/user-guide/main-view/web-response-monitor/#the-status-of-a-request).
+- **Notifications.** **Notify on Reachability Change** tells you when the site fails and when it answers again. The new **Notify When Slow** tells you when the first byte takes longer than a threshold. See [Notifications](/user-guide/main-view/web-response-monitor/#notifications).
+- **History and CSV.** The History window keeps each phase, with the status and the failure of each period.
+
+## Wi-Fi
+
+- **Stronger access point nearby.** A new notification tells you when your Mac stays on a far access point while a nearer one is much stronger. It is off by default, and needs Location Services and a name for each access point. See [Stronger access point nearby](/user-guide/settings/notifications/#stronger-access-point-nearby).
+- **The access point in the Wi-Fi Signal history.** A strip above the chart shows the network and the access point of each period, for example **Home › TV Room**, with a line at each move. The hover detail and the CSV export show it too. See [The access point](/user-guide/history-view/#the-access-point).
+
+## Notifications
+
+- **Its own pane.** The notification switches moved from Settings → Dashboard to **Settings → Notifications**, under **Dashboard**. See [Notifications](/user-guide/settings/notifications/).
+- **Monitors with notifications.** A **Monitors** section lists each monitor with its own notification on. Click a row to open its settings.
+- **See the permission.** A **Permission** row shows with a light whether macOS shows PeakHour's notifications. When it doesn't, **Open Notification Settings…** takes you to System Settings.
+
+## Company logos
+
+- **Logos on your monitors.** A monitor whose host is a public web name shows the company's logo in place of its symbol: on its card, in Settings, in the Internet Sites list and in the History window. Turn it off in [Settings → Display → Company logos](/user-guide/settings/display/#company-logos). It needs Provider Lookup.
+- **Your choice for each monitor.** Click the icon of a monitor in Settings → Monitors, then choose **Company Logo** or **Symbol…**. A symbol that you chose before stays.
+- **Logos on the Advisor map.** Each site pin shows the logos of its sites. See [The map](/user-guide/advisor/the-internet/#the-map).
+
+## CSV logging
+
+- **See why a log has no file.** The CSV Logging settings of a monitor show an **Issue** row: **No folder chosen**, **Choose the folder again** or **Cannot write to the folder**. See [CSV logging writes no file](/troubleshooting/common-issues/csv-logging-problems/).
+- **Log State Changes.** Write a row with a **Message** each time the state of a monitor changes, for example *Mac is going to sleep*. See [CSV Logging](/user-guide/settings/monitors-settings/bandwidth-monitor/#csv-logging).
+- **iCloud keeps this Mac's folder.** A monitor that syncs from another Mac no longer takes the log folder of that Mac.
+
+## PeakHour Remote
+
+- **The reasons for your grade.** The AI Advisor card lists the issues that hold back your grade, as in the main window. See [PeakHour Remote](/user-guide/settings/remote/).
+
+## Fixes
+
+- A latency CSV row with no reply now has an empty response time, not 0.
+- A weekly CSV file at the end of December now goes to the file of the correct week.

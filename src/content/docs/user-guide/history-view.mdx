@@ -1,39 +1,87 @@
 ---
-title: "History View"
-description: "Use PeakHour's History view to see bandwidth or connection-quality data from the last few hours to years back, with time range and detail controls."
+title: "History Window"
+description: "PeakHour's History window shows the history of up to 8 monitors, one chart under the other, with one period, one time axis and one crosshair."
 sidebar:
   order: 6
 status: reviewed
 ---
 
-The History view gives a more comprehensive perspective on a monitor's data, letting you visualize bandwidth activity or connection quality for periods extending from the last few hours to years in the past.
+The **History** window shows what your monitors measured over time, from the last few hours to years back. It shows the charts of up to 8 monitors, one under the other. All the charts share one period and one time axis. You can then see, for example, whether a rise in latency came with a burst of traffic.
 
-Bandwidth Monitors, Latency Monitors and the [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/) monitor have a History view:
+Bandwidth monitors, latency monitors, the [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/) monitor and [Web Response](/user-guide/main-view/web-response-monitor/) monitors have a history.
 
-<div class="img-lg">
+:::note
+Before PeakHour 6.3, each monitor had its own History window. To keep that, turn on **Open each History in its own window** in **Settings → General**. See [Open each History in its own window](#open-each-history-in-its-own-window).
+:::
 
-![The History view showing a bandwidth monitor over the last 24 hours](./history-view-images/history-view-bandwidth.png)
+## Open the History window
 
-</div>
+- Click the **History** button (<span class="inline-icon">![History toolbar button](./history-view-images/history-button.png)</span>) in the [graph toolbar](/user-guide/main-view/bandwidth-monitors/#graph-toolbar) of a monitor.
+- Or double-click the graph of a monitor.
+- Or right-click a monitor and choose **History…**.
+- Or click **Browse History** in the header of the [Monitors](/user-guide/main-view/monitors/#section-header) section. **Open History Window** opens the window with its last charts. Under **Open History for…**, choose a monitor to show its chart.
 
-<div class="img-lg">
+When you open the history of a monitor, the window adds its chart at the bottom, scrolls to it and highlights its header for a moment. When the chart is there already, the window scrolls to it.
 
-![The History view showing a latency monitor](./history-view-images/history-view-latency.png)
+The window keeps its charts, its period and its level of detail on this Mac. If the window is open when you quit PeakHour, it opens again at the next launch.
 
-</div>
+## The sidebar
 
-## Opening the History view
+The sidebar lists your monitors in three groups: **Bandwidth**, **Latency**, and **Wi-Fi and Web**. Select the checkbox of a monitor to add its chart. Clear the checkbox to remove the chart.
 
-There are two ways to open the History view for a monitor:
+The window shows up to 8 charts. With 8 charts, the other checkboxes are grey, and the sidebar reads **Maximum of 8 charts**. Remove a chart to add another.
 
-- Click the **History** button (<span class="inline-icon">![History toolbar button](./history-view-images/history-button.png)</span>) in the [graph toolbar](/user-guide/main-view/bandwidth-monitors/) above the monitor's graph.
-- If the graph isn't visible, right-click the monitor and choose **History…** from the menu.
+Click **Toggle Sidebar** in the toolbar to hide or show the sidebar. A window with no charts always shows the sidebar, and reads **No Charts**.
 
-You can also click **Browse History** in the header of the [Monitors](/user-guide/main-view/monitors/#section-header) section to get a menu of your monitors — choose one to open its History view. Once the window is open, use its sidebar to switch between monitors without reopening it. The sidebar groups the monitors by type, with a **Metrics** group for the Wi-Fi Signal monitor.
+## The charts
 
-## Reading the graph
+The charts share the height of the window. With many charts, each chart keeps a minimum height, and the window scrolls.
 
-Hover over any point on the graph to see the actual value at that moment. To inspect a span of time, drag-select a range — PeakHour shows the total (for usage) or the average (for speed) across the selected period.
+Each chart has a header with the icon and the name of its monitor. The header can also show:
+
+- **Offline** and a time, for a latency monitor with an outage in the period. See [Outages and downtime](#outages-and-downtime).
+- **Usage** or **Speed**, and **Stacked** or **Split**, for a bandwidth monitor. **Usage** shows the data used in each period, and **Speed** the average speed. **Stacked** shows download and upload on one axis, and **Split** on two axes.
+
+At the right of the header, the **⋯** button opens a menu:
+
+| Item | Description |
+|------|-------------|
+| **Export CSV…** | Exports the data of this chart to a CSV file. |
+| **Monitor Settings…** | Opens the settings of the monitor. |
+| **Move Up**, **Move Down** | Moves the chart in the window. |
+| **Remove from History** | Removes the chart from the window. The history of the monitor stays. |
+
+The **×** button beside it also removes the chart.
+
+### Change the order of the charts
+
+Drag the header of a chart up or down. A grip shows at the left of the header. A line shows where the chart goes. Release the mouse button to drop the chart there. Near the top or the bottom of the window, the charts scroll.
+
+The window keeps the new order. **Move Up** and **Move Down** in the **⋯** menu also move a chart.
+
+## The toolbar
+
+| Control | Description |
+|---------|-------------|
+| **Toggle Sidebar** | Shows or hides the sidebar. |
+| **Period** | The period of all the charts, **Last 24 Hours** by default. Choose **Custom…** to choose a start date and an end date. See [Graph periods](#graph-periods). |
+| **Level of Detail** | The time that each point of the charts covers: **5 min**, **15 min**, **Hours**, **Days** or **Months**. A choice that doesn't suit the period is grey. More detail over a long period can take a few seconds to load. |
+| **Refresh** | Loads the charts again. |
+| **Share Chart** | Shares a picture of the window, with Mail, Messages, AirDrop and other apps. |
+| **Export CSV…** | Opens a menu of the charts. Choose one to export its data to a CSV file. |
+
+A period that ends now, such as **Last 24 Hours**, moves forward every minute while the window is on screen.
+
+### Graph periods
+
+The **Period** menu has two groups of periods:
+
+- **Periods that end now:** **Last 6 Hours**, **Last 12 Hours**, **Last 24 Hours**, **Last 3 Days** and **Last 7 Days**. **Last 7 Days** starts 7 days ago and includes today.
+- **Calendar periods:** **Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Last Month**, **Last 3 Months**, **Last 6 Months**, **Year to Date** and **Last Year**. These start and end on calendar boundaries. **Last Year** is the previous calendar year.
+
+## Reading the charts
+
+Hover over a chart. A vertical line marks the same time on every chart, and each chart shows its own values at that time.
 
 <div class="img-md">
 
@@ -41,9 +89,9 @@ Hover over any point on the graph to see the actual value at that moment. To ins
 
 </div>
 
-- **Hover detail** — a tooltip showing the values at the point under the pointer. For a latency monitor this is the time, latency, and packet loss; for a bandwidth monitor it's the time and the usage or speed.
-- **No data** — a hatched region marks periods where no data was recorded, for example while PeakHour wasn't running. For latency monitors, see [Outages and downtime](#outages-and-downtime) for how PeakHour tells these gaps apart from a genuine outage.
-- **Estimated** — for bandwidth monitors, an **Estimated** tag indicates usage that PeakHour calculated by averaging the total data used between the time it stopped running and the time it started again, rather than measuring it directly.
+- **Hover detail** — the values at that time. For a latency monitor, this is the time, the latency and the packet loss. For a bandwidth monitor, it is the time and the usage or the speed.
+- **No data** — a hatched area marks a period with no data, for example while PeakHour wasn't running. For latency monitors, see [Outages and downtime](#outages-and-downtime) for how PeakHour tells these gaps from a real outage.
+- **Estimated** — for bandwidth monitors, an **Estimated** tag marks usage that PeakHour calculated, not measured. PeakHour spreads the data used while it wasn't running over that time.
 
 ## Outages and downtime
 
@@ -55,7 +103,7 @@ When there's a gap in a latency monitor's history, PeakHour tries to tell the di
 
 </div>
 
-- **Offline** — a red band marks time PeakHour is confident the connection was down. The **Offline 5h 30m** total at the top of the window adds up every detected outage across the period you're viewing.
+- **Offline** — a red band marks time PeakHour is confident the connection was down. The header of the chart, for example **Offline 5h 30m**, adds up every detected outage in the period.
 - **No data** — a hatched band marks a gap where PeakHour can't prove there was an outage, most often because your Mac was asleep or PeakHour wasn't running. Rather than overstate things, PeakHour shows these as **No data** instead of downtime.
 - Hover any band to see how long it lasted.
 
@@ -68,7 +116,7 @@ If neither is true, the gap is shown as **No data** rather than downtime. A gap 
 
 ## Wi-Fi Signal monitors
 
-The History view of a [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/) monitor shows its three series in one graph: **Tx Rate** on the scale at the left, and **SNR** and **Signal** on the scale at the right. The right scale labels only its top and bottom values, in dB or dBm.
+The chart of a [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/) monitor shows its three series: **Tx Rate** on the scale at the left, and **SNR** and **Signal** on the scale at the right. The right scale labels only its top and bottom values, in dB or dBm.
 
 <div class="img-lg">
 
@@ -81,43 +129,53 @@ The History view of a [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/)
 - **Hover detail** shows the time, then the average of each series, with its range, for example **433 Mb/s (390–520)**. A series with no data reads **No data**.
 - **No data** — a hatched region marks a period with no Wi-Fi value, for example while your Mac was not on Wi-Fi, or asleep.
 
-**Export** gives a CSV file with a **Date** column, then three columns for each series: its average, its minimum and its maximum, for example **Signal Avg (dBm)**, **Signal Min (dBm)** and **Signal Max (dBm)**. Each row is one period at the level of detail of the view. Dates are in UTC.
+### The access point
+
+A strip above the chart shows the Wi-Fi network and the access point of each period, for example **Home › TV Room**. A line goes down the chart at each move to another access point. You can then see whether a change in the signal came with a move.
+
+- **The name** is the name that you gave the access point in the [This Mac card](/user-guide/main-view/internet-dashboard/#this-mac), or the name that PeakHour found for it. Otherwise, the strip shows the hardware address of the access point (its BSSID).
+- **A long label** shows only the name of the access point. When the name doesn't fit either, the strip shows nothing there: hover over the chart to see it.
+- **Hover detail** adds a line with the access point, for example **Home › TV Room**. When your Mac moved in that period, it shows each one, for example **Home › TV Room → Study**.
+- **A short drop** of the Wi-Fi between two periods on the same access point is not a move.
+
+The strip needs Location Services for PeakHour, because macOS gives the hardware address of the access point only to apps with Location access. Without it, the chart has no strip. PeakHour records the access point from PeakHour 6.3. It keeps each move for 90 days, then the last access point of each day.
+
+**Export CSV…** gives a file with a **Date** column, then three columns for each series: its average, its minimum and its maximum, for example **Signal Avg (dBm)**, **Signal Min (dBm)** and **Signal Max (dBm)**. When the history has access points, an **Access Point** column follows, with the same text as the hover detail. Each row is one period at the level of detail of the window. Dates are in UTC.
 
 PeakHour keeps the Wi-Fi Signal history as it keeps the other history: every minute for 7 days, every hour for 90 days, and every day after that.
 
-## The toolbar
+## Web Response monitors
 
-The toolbar along the top of the window controls the period being shown, the level of detail, and how the data is displayed.
+The chart of a [Web Response](/user-guide/main-view/web-response-monitor/) monitor has one line for each phase of a request: **First byte**, **DNS**, **Connect** and **TLS**, and **Full page** in **Full page** mode. Hover detail also shows the **Status** and the **Failure** of the worst request in each period. See [History and CSV export](/user-guide/main-view/web-response-monitor/#history-and-csv-export).
+
+## Open each History in its own window
+
+Turn on **Open each History in its own window** in [Settings → General](/user-guide/settings/general/) to give each monitor its own History window, as before PeakHour 6.3. **Browse History** then has no **Open History Window** item.
 
 <div class="img-lg">
 
-![The History view toolbar with its controls labelled](./history-view-images/history-view-toolbar.png)
+![The History window of one monitor, showing a bandwidth monitor over the last 24 hours](./history-view-images/history-view-bandwidth.png)
 
 </div>
 
-From left to right:
+The toolbar of a History window for one monitor has these controls:
+
+<div class="img-lg">
+
+![The toolbar of the History window for one monitor, with its controls labelled](./history-view-images/history-view-toolbar.png)
+
+</div>
 
 | Control | Description |
 |---------|-------------|
-| **Show / Hide Sidebar** | Shows or hides the sidebar, which lists the monitors available to view in the History window. |
-| **Graph period** | Sets the time range to display. Choose one of the presets, or select **Choose Dates…** to pick a custom start and end date. See [Graph periods](#graph-periods). |
-| **Level of detail** | Sets how much time each point on the graph represents — for example, 5-minute intervals for 12 hours of data, or one-day intervals for several months. Higher detail over long periods can take a few seconds to calculate. |
-| **Usage / Speed** | Toggles between the total amount of data used (**Usage**) and the average speed for each point (**Speed**). Bandwidth monitors only. |
-| **Stacked / Split** | Shows inbound and outbound on the same axis (**Stacked**) or on separate axes (**Split**). |
-| **Refresh** | Forces the graph to refresh. |
-| **Share** | Shares a picture of the graph via Mail, Messages, AirDrop, etc. |
-| **Export** | Exports the data currently shown to a CSV file. |
-| **Edit monitor** | Opens settings for the monitor being shown. |
+| **Show / Hide Sidebar** | Shows or hides the sidebar, which lists your monitors. Choose a monitor to show its history in the window. |
+| **Graph period** | Sets the period to show. Choose one of the [periods](#graph-periods), or **Choose Dates…** to pick a start and an end date. |
+| **Level of detail** | Sets how much time each point on the graph covers. |
+| **Usage / Speed** | Shows the data used (**Usage**) or the average speed (**Speed**) of each point. Bandwidth monitors only. |
+| **Stacked / Split** | Shows download and upload on one axis (**Stacked**) or on two axes (**Split**). |
+| **Refresh** | Loads the graph again. |
+| **Share** | Shares a picture of the graph, with Mail, Messages, AirDrop and other apps. |
+| **Export** | Exports the data shown to a CSV file. |
+| **Edit monitor** | Opens the settings of the monitor. |
 
-The latency History view has the same toolbar without the **Usage / Speed** toggle, since latency monitors only show a single measurement type. The Wi-Fi Signal History view has neither **Usage / Speed** nor **Stacked / Split**.
-
-:::note
-The view auto-refreshes about once a minute. If the graph takes a long time to render, auto-refresh is disabled automatically to avoid excessive CPU use. If the graph isn't refreshing on its own, lower the level of detail or shorten the time period to speed up rendering and re-enable auto-refresh.
-:::
-
-### Graph periods
-
-The **Graph period** menu has two groups of presets:
-
-- **Periods that end now:** **Last 6 Hours**, **Last 12 Hours**, **Last 24 Hours**, **Last 3 Days** and **Last 7 Days**. **Last 7 Days** starts 7 days ago and includes today.
-- **Calendar periods:** **Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Last Month**, **Last 3 Months**, **Last 6 Months**, **Year to Date** and **Last Year**. These start and end on calendar boundaries. **Last Year** is the previous calendar year.
+The window of a latency monitor has no **Usage / Speed**. The windows of Wi-Fi Signal and Web Response monitors have no **Usage / Speed** and no **Stacked / Split**.

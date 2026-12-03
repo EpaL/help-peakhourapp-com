@@ -1,0 +1,108 @@
+---
+title: "Notifications"
+description: "PeakHour's Notifications settings: the notification permission, and alerts when your router, the Internet or your Wi-Fi has a problem, or a stronger access point is nearby."
+sidebar:
+  order: 23
+---
+
+The **Notifications** settings show whether macOS lets PeakHour send notifications, and which problems PeakHour tells you about. **Notifications** is under **Dashboard** in the sidebar of Settings.
+
+:::note
+Before PeakHour 6.3, the notification switches were in **Settings → Dashboard**.
+:::
+
+## Permission
+
+The **Permission** row shows whether macOS shows PeakHour's notifications. A light beside the status shows the state:
+
+| Light | Status | What it means |
+|-------|--------|---------------|
+| Green | **Granted** | macOS shows PeakHour's notifications. |
+| Orange | **Granted**, with **Time Sensitive off** | macOS shows the notifications, but a Focus can hold back the alerts about an outage. See [Time Sensitive notifications](#time-sensitive-notifications). |
+| Red | **Off** | PeakHour's notifications are off in System Settings. |
+| Grey | **Not asked yet** | PeakHour hasn't asked for permission yet. |
+
+A button under the status shows when there is something to do:
+
+- **Allow Notifications…** asks macOS for permission. PeakHour also asks when you turn on a switch below.
+- **Open Notification Settings…** opens PeakHour's notification settings in System Settings. It shows when the notifications are **Off**, or when Time Sensitive notifications are off.
+
+The row updates when you come back from System Settings.
+
+### Time Sensitive notifications
+
+**Router becomes unreachable**, **Internet becomes unreachable** and **Wi-Fi issues** are Time Sensitive notifications. They can show during a Focus, such as Do Not Disturb, while Time Sensitive notifications are on for PeakHour in System Settings.
+
+**Stronger access point nearby** is advice, not an outage. It is a normal notification, with no sound.
+
+## Notifications
+
+PeakHour alerts you when one of these problems starts. All the switches are off by default.
+
+| Switch | Notifies you when |
+|--------|-------------------|
+| **Router becomes unreachable** | Your router stops responding, and again when it recovers. |
+| **Internet becomes unreachable** | More than half of your [Internet sites](/user-guide/main-view/internet-sites/) stop responding, and again when they recover. One failing site of three or more never sends it. |
+| **Wi-Fi issues** | *Weak signal, interference or slow link.* Your Mac's Wi-Fi has a problem that lasts 2 minutes. See [Wi-Fi issues](#wi-fi-issues). |
+| **Stronger access point nearby** | *Needs named access points.* Another access point of your Wi-Fi network is much stronger than the one your Mac uses. See [Stronger access point nearby](#stronger-access-point-nearby). |
+
+The notifications work only while the [Internet Dashboard](/user-guide/settings/dashboard/) is on. When it is off, the pane reads **Internet Dashboard is off**, with a link to the **Dashboard** settings, and the switches are grey.
+
+### Monitors
+
+A monitor can also have its own notifications, for example **Notify on Reachability Change** of a [Web Response monitor](/user-guide/main-view/web-response-monitor/#notifications). The **Monitors** section lists each monitor with a notification on. Click a row to open that monitor in [Settings → Monitors](/user-guide/settings/monitors-settings/). When no monitor has a notification on, the section does not show.
+
+### Wi-Fi issues
+
+**Wi-Fi issues** watches for three problems, while the Wi-Fi carries your Mac's traffic:
+
+| Notification | When |
+|--------------|------|
+| **Weak Wi-Fi signal** | The signal is below −75 dBm. |
+| **Wi-Fi interference** | The signal-to-noise ratio is under 20 dB. |
+| **Slow Wi-Fi link** | The Tx rate of the Wi-Fi link is under 50 Mb/s. |
+
+PeakHour sends at most one notification in 30 minutes for each problem. Wi-Fi issues works with the AI Advisor off. For steps that help, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/).
+
+## Stronger access point nearby
+
+On a mesh network, or a network with more than one access point, your Mac can stay on a far access point while a nearer one is much stronger. macOS moves to another access point only when the signal gets very weak. This notification tells you when a much better access point is in range. PeakHour can't move your Mac to it.
+
+### What it needs
+
+- **Location Services for PeakHour.** macOS gives the hardware address of each nearby access point only to apps with Location access. Allow PeakHour in **System Settings → Privacy & Security → Location Services**. Your location stays on your Mac.
+- **Named access points.** PeakHour tells one access point from another by its name. Without names, a strong signal can be another band of the same access point. When an access point has no name, PeakHour sends no notification about it.
+
+To name an access point, connect to it, then click the **This Mac** column of the [Internet Dashboard](/user-guide/main-view/internet-dashboard/#this-mac). In its card, click the pencil beside **Access Point**. Do this for each access point.
+
+:::tip
+An access point has one hardware address for each band, for example 2.4 GHz and 5 GHz. When your Mac joins another band of an access point that you named, give it the same name again.
+:::
+
+### How PeakHour decides
+
+PeakHour sends the notification when all of these are true:
+
+1. The Wi-Fi carries your Mac's traffic.
+2. The signal of your access point stays at −65 dBm or weaker for 2 minutes. Below −75 dBm, PeakHour waits 2 more minutes, because macOS then moves to a stronger access point by itself.
+3. Another access point has the same network name and the same security, on the same band or a higher band.
+4. That access point has a different name from yours.
+5. Its signal is −67 dBm or stronger, and at least 12 dB stronger than your access point.
+6. Two scans, at least 2 minutes apart, find it.
+
+To find the access points nearby, PeakHour first uses the last Wi-Fi scan of macOS. It runs its own scan at most once in 5 minutes, and never during a speed test. A scan takes about 15 seconds, and adds latency on the Wi-Fi for that time. Your latency graphs can show it, but your grade and the dashboard's jitter warnings ignore it.
+
+PeakHour sends at most one notification in 30 minutes for your access point.
+
+### When the notification appears
+
+The notification names both access points with their signal, for example:
+
+**Stronger access point nearby**
+Study: −52 dBm. This Mac uses TV Room: −71 dBm.
+
+- **Open Wi-Fi Settings**, or a click on the notification, opens the Wi-Fi settings of System Settings.
+- To move to the stronger access point, turn Wi-Fi off, then on again. When your Mac joins the network again, it usually picks the strongest access point.
+- **Close** the notification to stop it for a while. PeakHour then sends no notification about that pair of access points for 24 hours.
+
+If the notification comes often in the same place, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/).

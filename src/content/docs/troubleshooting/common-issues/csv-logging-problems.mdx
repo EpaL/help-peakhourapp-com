@@ -1,0 +1,38 @@
+---
+title: "CSV logging writes no file"
+description: "What the Issue row in CSV Logging means: No folder chosen, Choose the folder again or Cannot write to the folder, and how to fix each one."
+---
+
+When a monitor can't write its CSV log, the **CSV Logging** section of its settings shows an **Issue** row, with an orange warning. PeakHour checks the folder when you open the settings, and each time it writes a row.
+
+To see it, open [Settings → Monitors](/user-guide/settings/monitors-settings/), select the monitor, and scroll to **CSV Logging**.
+
+| Issue | What it means | How to fix it |
+|-------|---------------|---------------|
+| **No folder chosen** | **Enable Logging** is on, but the monitor has no log folder. | Click **Choose…**, then choose a folder. |
+| **Choose the folder again** | PeakHour has the path of the folder, but no access to it. For example, the folder was chosen on another Mac, or in the other copy of PeakHour, or its disk isn't connected. | Click **Choose…**, then choose the folder again on this Mac. |
+| **Cannot write to the folder** | PeakHour can open the folder, but can't make or write the CSV file. For example, the disk is full or read-only, or the folder doesn't let you write to it. | Fix the disk or the permissions of the folder, or click **Choose…** and choose another folder. |
+
+The row goes away when PeakHour can write to the folder again.
+
+## Why PeakHour needs you to choose the folder
+
+PeakHour runs in the App Sandbox. It can write only to a folder that you choose with **Choose…**. macOS then gives PeakHour access to that folder:
+
+- **On this Mac only.** Your monitors sync with [iCloud](/user-guide/settings/icloud/), but the access to a folder doesn't. On each Mac, choose the folder for each monitor that logs. A monitor from another Mac shows **No folder chosen** until you do.
+- **In this copy of PeakHour only.** The Mac App Store copy and the Setapp copy each need their own choice.
+
+You can rename or move the folder: PeakHour keeps writing to it.
+
+## Cannot use this folder
+
+When PeakHour can't keep access to the folder that you chose, it says **Cannot use this folder**, with the reason from macOS. Choose another folder, for example a folder in your Documents folder.
+
+## The file has rows with empty cells
+
+This is normal:
+
+- A latency row with no reply in its interval has an empty **Average Response Time (ms)**.
+- A row with **Log State Changes** on can have only a **Message**, for example *Mac is going to sleep*.
+
+For the settings and the columns of each file, see the CSV Logging section of [Bandwidth Monitor](/user-guide/settings/monitors-settings/bandwidth-monitor/#csv-logging) or [Latency Monitor](/user-guide/settings/monitors-settings/latency-monitor/#csv-logging).
