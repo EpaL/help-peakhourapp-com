@@ -59,7 +59,9 @@ With **Company logos** on, a monitor whose host is a public web name shows the l
 - in the [Internet Sites](/user-guide/settings/dashboard/#internet-sites) list of **Settings → Dashboard**;
 - in the sidebar and the charts of the [History window](/user-guide/history-view/).
 
-PeakHour looks for a logo for the host of a latency monitor, the address of a [Web Response](/user-guide/main-view/web-response-monitor/) monitor, and the host of a router monitor. A monitor with an IP address, a name with one part such as `router`, or a local name such as `nas.local` keeps its symbol, and its name is never sent. A Wi-Fi Signal monitor keeps its symbol.
+PeakHour looks for a logo for the host of a latency monitor and the address of a [Web Response](/user-guide/main-view/web-response-monitor/) monitor. A monitor with an IP address, a name with one part such as `router`, or a local name such as `nas.local` keeps its symbol, and its name is never sent. A Wi-Fi Signal monitor keeps its symbol.
+
+A router, switch or NAS monitor shows the logo of the maker of its device, not of its host name, which is often your own domain. PeakHour finds the maker in the description that an SNMP device reports, or in the manufacturer and the model of a UPnP device. It accepts only makers from a list of known names, so a device with an unknown maker keeps its symbol. This logo shows only after you choose **Company Logo** for the monitor. Only the maker's web name, for example `netgear.com`, goes to the logo service.
 
 To keep the symbol on one monitor, select the monitor in **Settings → Monitors**, click its icon, then choose **Symbol…**. Choose **Company Logo** to show the logo again. A symbol that you chose before PeakHour 6.3 stays.
 
