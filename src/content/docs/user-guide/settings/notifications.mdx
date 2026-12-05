@@ -44,7 +44,7 @@ PeakHour alerts you when one of these problems starts. All the switches are off 
 | **Router becomes unreachable** | Your router stops responding, and again when it recovers. |
 | **Internet becomes unreachable** | More than half of your [Internet sites](/user-guide/main-view/internet-sites/) stop responding, and again when they recover. One failing site of three or more never sends it. |
 | **Wi-Fi issues** | *Weak signal, interference or slow link.* Your Mac's Wi-Fi has a problem that lasts 2 minutes. See [Wi-Fi issues](#wi-fi-issues). |
-| **Stronger access point nearby** | *Needs named access points.* Another access point of your Wi-Fi network is much stronger than the one your Mac uses. See [Stronger access point nearby](#stronger-access-point-nearby). |
+| **Stronger access point nearby** | *Needs Location access.* Another access point of your Wi-Fi network is much stronger than the one your Mac uses. See [Stronger access point nearby](#stronger-access-point-nearby). |
 
 The notifications work only while the [Internet Dashboard](/user-guide/settings/dashboard/) is on. When it is off, the pane reads **Internet Dashboard is off**, with a link to the **Dashboard** settings, and the switches are grey.
 
@@ -70,13 +70,12 @@ On a mesh network, or a network with more than one access point, your Mac can st
 
 ### What it needs
 
-- **Location Services for PeakHour.** macOS gives the hardware address of each nearby access point only to apps with Location access. Allow PeakHour in **System Settings → Privacy & Security → Location Services**. Your location stays on your Mac.
-- **Named access points.** PeakHour tells one access point from another by its name. Without names, a strong signal can be another band of the same access point. When an access point has no name, PeakHour sends no notification about it.
+**Location Services for PeakHour.** macOS gives the hardware address of each nearby access point only to apps with Location access. Allow PeakHour in **System Settings → Privacy & Security → Location Services**. Your location stays on your Mac.
 
-To name an access point, connect to it, then click the **This Mac** column of the [Internet Dashboard](/user-guide/main-view/internet-dashboard/#this-mac). In its card, click the pencil beside **Access Point**. Do this for each access point.
+Names for your access points are optional. With names, the notification tells you which access points it means. To name an access point, connect to it, then click the **This Mac** column of the [Internet Dashboard](/user-guide/main-view/internet-dashboard/#this-mac). In its card, click the pencil beside **Access Point**.
 
 :::tip
-An access point has one hardware address for each band, for example 2.4 GHz and 5 GHz. When your Mac joins another band of an access point that you named, give it the same name again.
+An access point has one hardware address for each band, for example 2.4 GHz and 5 GHz. When your Mac joins another band of an access point that you named, give it the same name again. PeakHour then knows that the two bands belong to one access point.
 :::
 
 ### How PeakHour decides
@@ -85,24 +84,26 @@ PeakHour sends the notification when all of these are true:
 
 1. The Wi-Fi carries your Mac's traffic.
 2. The signal of your access point stays at −65 dBm or weaker for 2 minutes. Below −75 dBm, PeakHour waits 2 more minutes, because macOS then moves to a stronger access point by itself.
-3. Another access point has the same network name and the same security, on the same band or a higher band.
-4. That access point has a different name from yours.
-5. Its signal is −67 dBm or stronger, and at least 12 dB stronger than your access point.
-6. Two scans, at least 2 minutes apart, find it.
+3. Another access point has the same network name and the same security, on the same band or a higher band. A 2.4 GHz signal carries further but is slower, so it does not count while your Mac is on 5 GHz or 6 GHz.
+4. Its signal is −67 dBm or stronger, and at least 12 dB stronger than your access point.
+5. It does not have the same name as your access point. A name that is the same marks another band of the same access point.
+6. Two scans, at least 2 minutes apart, find a stronger access point.
 
 To find the access points nearby, PeakHour first uses the last Wi-Fi scan of macOS. It runs its own scan at most once in 5 minutes, and never during a speed test. A scan takes about 15 seconds, and adds latency on the Wi-Fi for that time. Your latency graphs can show it, but your grade and the dashboard's jitter warnings ignore it.
 
-PeakHour sends at most one notification in 30 minutes for your access point.
+PeakHour sends at most one notification in 30 minutes for your access point. If your access points have no names, this limit applies to all of them.
 
 ### When the notification appears
 
-The notification names both access points with their signal, for example:
+The notification gives the signal of the stronger access point and of your Mac, for example:
 
 **Stronger access point nearby**
-Study: −52 dBm. This Mac uses TV Room: −71 dBm.
+Another access point: −52 dBm. This Mac has −71 dBm.
+
+When both access points have names, the notification names them, for example "Study: −52 dBm. This Mac uses TV Room: −71 dBm."
 
 - **Open Wi-Fi Settings**, or a click on the notification, opens the Wi-Fi settings of System Settings.
 - To move to the stronger access point, turn Wi-Fi off, then on again. When your Mac joins the network again, it usually picks the strongest access point.
-- **Close** the notification to stop it for a while. PeakHour then sends no notification about that pair of access points for 24 hours.
+- **Close** the notification to stop it for a while. PeakHour then sends no notification about your access point for 24 hours.
 
 If the notification comes often in the same place, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/).
