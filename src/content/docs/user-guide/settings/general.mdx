@@ -1,6 +1,6 @@
 ---
 title: "General"
-description: "PeakHour's General settings: start PeakHour when you log in, show its icon in the Dock, and choose one History window or one for each monitor."
+description: "PeakHour's General settings: start PeakHour when you log in, show its icon in the Dock, choose one History window or one for each monitor, and share anonymous usage counts."
 sidebar:
   order: 29
 status: reviewed
@@ -19,3 +19,20 @@ The **General** settings cover how PeakHour launches and where it appears.
 | **Start PeakHour at Login** | Launches PeakHour automatically when you log in to your Mac. |
 | **Show Icon in Dock** | Shows PeakHour's icon in the Dock as well as the menu bar. When off, PeakHour appears only in the menu bar. |
 | **Open each History in its own window** | Gives each monitor its own History window, as before PeakHour 6.3. Off by default: one [History window](/user-guide/history-view/) shows the charts of up to 8 monitors. See [Open each History in its own window](/user-guide/history-view/#open-each-history-in-its-own-window). |
+
+## Privacy
+
+| Setting | Description |
+|---------|-------------|
+| **Share Anonymous Usage** | Sends anonymous counts of the features you use to PeakHour. Off until you choose **Share**. Counts only: no ID, and no network data. |
+
+PeakHour counts nothing and sends nothing until you choose **Share**, here, in [First Time Setup](/user-guide/first-time-setup/#anonymous-usage) or on the What's New screen. When you turn the setting off, PeakHour deletes the counts that wait to be sent. With [iCloud](/user-guide/settings/icloud/) sync on, the choice holds on your other Macs too.
+
+Click **See What Is Sent** to see each count, an example, and the counts that wait to be sent now. Today PeakHour sends two counts:
+
+| Count | What it holds |
+|-------|---------------|
+| `rate_link` | Whether the rating link was shown, clicked or dismissed. |
+| `app_active` | That PeakHour ran today: its language, the license type, the processor type and the time in use. |
+
+Each count also holds the PeakHour version, the macOS version and the date. It has no user ID or device ID, and never holds an IP address, a host name or a Wi-Fi name. Click **Privacy Policy** for the full policy.

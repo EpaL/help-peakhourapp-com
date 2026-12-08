@@ -52,6 +52,10 @@ The notifications work only while the [Internet Dashboard](/user-guide/settings/
 
 A monitor can also have its own notifications, for example **Notify on Reachability Change** of a [Web Response monitor](/user-guide/main-view/web-response-monitor/#notifications). The **Monitors** section lists each monitor with a notification on. Click a row to open that monitor in [Settings → Monitors](/user-guide/settings/monitors-settings/). When no monitor has a notification on, the section does not show.
 
+### Show the history from a notification
+
+A notification about one monitor has a **Show History** button, for example **Router is unreachable**, or a slow or failed [Web Response](/user-guide/main-view/web-response-monitor/#notifications) request. Click it, or click the notification, to open the [History window](/user-guide/history-view/) at the chart of that monitor. With **Open each History in its own window** on, the monitor's own History window opens.
+
 ### Wi-Fi issues
 
 **Wi-Fi issues** watches for three problems, while the Wi-Fi carries your Mac's traffic:
@@ -107,3 +111,16 @@ When both access points have names, the notification names them, for example "St
 - **Close** the notification to stop it for a while. PeakHour then sends no notification about your access point for 24 hours.
 
 If the notification comes often in the same place, see [Improve a weak Wi-Fi signal](/troubleshooting/fix-a-grade/weak-wifi-signal/).
+
+### Help your network move your Mac
+
+An app can't choose the access point of a Mac. macOS chooses, and your access points can help it. If the notification comes often, look for these settings in the app of your router or mesh system. Their names differ from maker to maker.
+
+| Setting | What it does |
+|---------|--------------|
+| **802.11k** | The access point gives your Mac a list of the other access points nearby, so your Mac finds a better one faster. |
+| **802.11v** | The access point can suggest to your Mac that it move to another access point. |
+| **802.11r**, or **Fast Roaming** | Your Mac moves to another access point faster, with a shorter break. |
+| **Minimum RSSI** | The access point drops a device whose signal is weaker than a limit, so the device joins a nearer access point. Set it with care, for example near −75 dBm: a limit that is too high drops devices at the edge of your home. |
+
+Even with these settings on, a Mac can stay on a far access point while the signal is better than −75 dBm. That is the case this notification is for.

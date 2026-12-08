@@ -13,6 +13,8 @@ PeakHour 6.3 runs on macOS 14.6 and later. The [PeakHour Advisor](/user-guide/ad
 - **One crosshair.** Hover over a chart, and a line marks the same time on every chart. Each chart shows its values at that time.
 - **A menu for each chart.** **Export CSV…**, **Monitor Settings…**, **Move Up**, **Move Down** and **Remove from History**. See [The charts](/user-guide/history-view/#the-charts).
 - **Drag to reorder.** Drag the header of a chart up or down to change the order. See [Change the order of the charts](/user-guide/history-view/#change-the-order-of-the-charts).
+- **More ways to open it.** The **History** button in the footer of the main window, **Window → History** (⌘Y), and **History** in the right-click menu of the menu bar icon. See [Open the History window](/user-guide/history-view/#open-the-history-window).
+- **From a notification.** A notification about one monitor has a **Show History** button. See [Show the history from a notification](/user-guide/settings/notifications/#show-the-history-from-a-notification).
 - **The window remembers.** It keeps its charts, its period and its level of detail. If it is open when you quit, it opens again at the next launch.
 - **The old way.** To give each monitor its own History window, turn on **Open each History in its own window** in [Settings → General](/user-guide/settings/general/).
 
@@ -40,7 +42,7 @@ PeakHour 6.3 runs on macOS 14.6 and later. The [PeakHour Advisor](/user-guide/ad
 
 - **Logos on your monitors.** A monitor whose host is a public web name shows the company's logo in place of its symbol: on its card, in Settings, in the Internet Sites list and in the History window. Turn it off in [Settings → Display → Company logos](/user-guide/settings/display/#company-logos). It needs Provider Lookup.
 - **Your choice for each monitor.** Click the icon of a monitor in Settings → Monitors, then choose **Company Logo** or **Symbol…**. A symbol that you chose before stays.
-- **Logos for routers, switches and NAS units.** A router monitor can show the logo of its maker, for example NETGEAR or Synology. Choose **Company Logo** from its icon in Settings → Monitors.
+- **Logos for routers, switches and NAS units.** A router monitor can show the logo of its maker, for example NETGEAR or Synology. Choose **Company Logo** from its icon in Settings → Monitors. The dashboard then shows it beside the name of the router.
 - **Logos on the Advisor map.** Each site pin shows the logos of its sites. See [The map](/user-guide/advisor/the-internet/#the-map).
 
 ## CSV logging
@@ -51,9 +53,20 @@ PeakHour 6.3 runs on macOS 14.6 and later. The [PeakHour Advisor](/user-guide/ad
 
 ## PeakHour Remote
 
+- **Web Response monitors.** The Monitors tab shows each Web Response monitor, with its time to the first byte and a bar for each request. See [Monitors](/user-guide/settings/remote/#monitors).
 - **The reasons for your grade.** The AI Advisor card lists the issues that hold back your grade, as in the main window. See [PeakHour Remote](/user-guide/settings/remote/).
 
+## Help improve PeakHour
+
+- **Anonymous usage counts, if you choose.** The What's New screen asks **Help improve PeakHour?** Nothing is counted or sent until you choose **Share**. **Not Now** records nothing, and a later What's New screen asks again. You can change your choice at any time in [Settings → General](/user-guide/settings/general/#privacy), and **See What Is Sent** lists each count.
+
 ## Fixes
+
+- A monitor that is down when PeakHour starts now sends its **is unreachable** notification.
+- **This Week** and **Last Week** in the History window start on the first day of the week of your Mac, and are correct at the end of December.
+- PeakHour could pause while the History window read a long history. The charts now load in the background.
+- The Advisor map no longer pins Google Public DNS in a far-away city.
+- The first CSV row after you turn a monitor back on, and monitor names with quote marks in a CSV file, are now correct.
 
 - A latency CSV row with no reply now has an empty response time, not 0.
 - A weekly CSV file at the end of December now goes to the file of the correct week.
