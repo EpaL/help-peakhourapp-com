@@ -65,9 +65,11 @@ const banner = `// GENERATED FILE — do not edit.
 
 // A plain object keyed by the lowercased path: matching is case-insensitive
 // because the old Confluence URLs carried mixed case (/wiki/spaces/P5D/...)
-// and nothing guarantees an inbound link preserved it.
+// and nothing guarantees an inbound link preserved it. The trailing slash is
+// stripped too, as redirectTarget() strips it from the incoming path: a key
+// that kept it could never match (INF-1030).
 const exactEntries = exact
-  .map(({ from, to, status }) => `  ${JSON.stringify(from.toLowerCase())}: [${JSON.stringify(to)}, ${status}],`)
+  .map(({ from, to, status }) => `  ${JSON.stringify(from.toLowerCase().replace(/\/+$/, '') || '/')}: [${JSON.stringify(to)}, ${status}],`)
   .join('\n');
 
 const prefixEntries = prefix
