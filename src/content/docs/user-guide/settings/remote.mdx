@@ -24,6 +24,23 @@ Enable it here, then open the **Address** shown in the settings from any device 
 When other devices can connect (**Restrict to this Mac only** turned off), turn on **Require Authentication** as well. PeakHour Remote will still start without it, but shows a warning: anyone on your network who can reach the address can then view your monitoring data. Only leave authentication off on a trusted network that isn't reachable from the internet.
 :::
 
+## Share through iCloud
+
+**Share through iCloud** lets PeakHour for iPhone show your Mac's dashboard anywhere, also away from home. It needs no pairing, no open port and no VPN.
+
+When it's on, PeakHour saves a summary of your dashboard to your iCloud about every 5 minutes, and soon after a status changes. PeakHour for iPhone reads it on any iPhone signed in to the same Apple Account. The switch works on its own: you don't have to turn on PeakHour for iPhone or PeakHour Web.
+
+| Caption | What it means |
+|---------|---------------|
+| **Saved just now** | The last save worked. |
+| **Sign in to iCloud** | This Mac isn't signed in to iCloud. |
+| **iCloud storage is full** | Free some iCloud storage, and the next save tries again. |
+| **iCloud unavailable** | iCloud didn't accept the save. PeakHour tries again later. |
+
+The summary holds your Mac's name, its status and your latest measurements. It's encrypted in iCloud, and only devices on your Apple Account can read it. It holds no passwords, no device addresses and no access point list. When you turn the switch off, PeakHour deletes the summary.
+
+When your Mac sleeps or quits, PeakHour for iPhone shows it as **Not active**.
+
 ## Server
 
 | Field | Description |
