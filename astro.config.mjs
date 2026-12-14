@@ -99,6 +99,7 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
       },
       sidebar: [
+        { slug: 'whats-new-6-3' },
         { slug: 'whats-new-6-2' },
         { slug: 'whats-new-6-1' },
         {
@@ -146,6 +147,7 @@ export default defineConfig({
                   ],
                 },
                 { slug: 'user-guide/settings/dashboard' },
+                { slug: 'user-guide/settings/notifications' },
                 { slug: 'user-guide/settings/isp-information' },
                 { slug: 'user-guide/settings/display' },
                 { slug: 'user-guide/settings/menu-bar' },
@@ -208,6 +210,7 @@ export default defineConfig({
                 { slug: 'troubleshooting/common-issues/graph-isnt-smooth' },
                 { slug: 'troubleshooting/common-issues/adjust-scaling-factor' },
                 { slug: 'troubleshooting/common-issues/check-reporting-accuracy' },
+                { slug: 'troubleshooting/common-issues/csv-logging-problems' },
                 { slug: 'troubleshooting/common-issues/gathering-diagnostic-logs' },
                 { slug: 'troubleshooting/common-issues/archive-and-send-configuration' },
               ],
