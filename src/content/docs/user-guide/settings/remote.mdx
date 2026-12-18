@@ -11,14 +11,14 @@ The **Remote** settings let you see PeakHour on another device. There are three 
 | Way | Where it works | What you set up |
 |-----|----------------|-----------------|
 | [**PeakHour for iPhone**](#peakhour-for-iphone) | On your network | Pair the iPhone once with a QR code. |
-| [**Share through iCloud**](#share-through-icloud) | Anywhere | Turn on one switch. |
+| [**Share History through iCloud**](#share-history-through-icloud) | Anywhere | Turn on one switch. |
 | [**PeakHour Web**](#peakhour-web) | On your network, in a browser | Turn it on, and set a password. |
 
 ## PeakHour for iPhone
 
 **PeakHour for iPhone** shows your dashboard on your iPhone, and runs room tests with your Mac. It connects to your Mac directly over your network.
 
-![The PeakHour for iPhone section of the Remote settings, with one paired iPhone, the Pair an iPhone button and the Share through iCloud switch](./remote-images/settings-remote-iphone.png)
+![The PeakHour for iPhone section of the Remote settings, with one paired iPhone, the Pair an iPhone button and the Share History through iCloud switch](./remote-images/settings-remote-iphone.png)
 
 **Enable PeakHour for iPhone** — the switch next to the title. When it's on, the section lists your paired devices and shows **Pair an iPhone…**.
 
@@ -36,11 +36,11 @@ Each paired device shows its name and the date you paired it. Click **Remove** t
 PeakHour for iPhone uses the PeakHour server on your Mac, so the server runs while this switch is on, even with PeakHour Web off. Each request from a paired device is signed with a key that only that device and your Mac hold.
 :::
 
-## Share through iCloud
+## Share History through iCloud
 
-**Share through iCloud** lets PeakHour for iPhone show your Mac's dashboard anywhere, also away from home. It needs no pairing, no open port and no VPN.
+**Share History through iCloud** lets PeakHour for iPhone show your Mac's status and history anywhere, also away from home. It needs no pairing, no open port and no VPN.
 
-When it's on, PeakHour saves a summary of your dashboard to your iCloud about every 5 minutes, and soon after a status changes. PeakHour for iPhone reads it on any iPhone signed in to the same Apple Account. The switch works on its own: you don't have to turn on PeakHour for iPhone or PeakHour Web.
+When it's on, PeakHour saves a summary of your dashboard and the last 7 days of history to your iCloud about every 5 minutes, and soon after a status changes. PeakHour for iPhone reads it on any iPhone signed in to the same Apple Account. The switch works on its own: you don't have to turn on PeakHour for iPhone or PeakHour Web.
 
 | Caption | What it means |
 |---------|---------------|
@@ -50,9 +50,18 @@ When it's on, PeakHour saves a summary of your dashboard to your iCloud about ev
 | **Dashboard too large** | The summary is larger than iCloud allows. Remove some monitors or sites. |
 | **iCloud unavailable** | iCloud didn't accept the save. PeakHour tries again later. |
 
-The summary holds your Mac's name, its status and your latest measurements. It's encrypted in iCloud, and only devices on your Apple Account can read it. It holds no passwords, no device addresses and no access point list. When you turn the switch off, PeakHour deletes the summary.
+The summary holds your Mac's name, its status, your latest measurements and the history: the grade, the delay to each hop, packet loss, jitter, incidents and speed tests. It's encrypted in iCloud, and only devices on your Apple Account can read it. It holds no passwords, no device addresses and no access point list. When you turn the switch off, PeakHour deletes the summary.
 
 When your Mac sleeps or quits, PeakHour for iPhone shows it as **Not active**.
+
+### Live and History on your iPhone
+
+The Mac page in PeakHour for iPhone has two tabs:
+
+- **Live** shows your dashboard every 5 seconds. It works when your iPhone is paired and on the same network as your Mac. Away from home, **Live** is greyed out.
+- **History** shows the last 24 hours or 7 days. At home it comes straight from your Mac. Away from home it comes from iCloud.
+
+The history comes from the Advisor. With the Advisor off, the iPhone shows the status but no history.
 
 ## PeakHour Web
 
