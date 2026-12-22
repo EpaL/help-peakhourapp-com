@@ -1,0 +1,113 @@
+---
+title: "Web Response Monitor"
+description: "The Web Response monitor times how fast a web site answers: the DNS lookup, the connection, the TLS handshake and the wait for the first byte."
+sidebar:
+  order: 9
+---
+
+The **Web Response** monitor measures how fast one web site answers. Use it for a site that you depend on, for example your company's intranet, a shop or a web app.
+
+Each request has four phases, and the monitor times each one:
+
+| Phase | What it measures |
+|-------|------------------|
+| **DNS** | The lookup of the site's name. |
+| **Connect** | The connection to the server. |
+| **TLS** | The secure handshake with the server. |
+| **First byte** | The wait from the request to the first byte of the answer: the time that the server takes to answer. |
+
+The phases tell a slow network from a slow server. A long **DNS**, **Connect** or **TLS** points at the network or your DNS server. A long **First byte** points at the server.
+
+A Web Response monitor works on its own. It doesn't change the Internet status of the [Internet Dashboard](/user-guide/main-view/internet-dashboard/). For the sites of the dashboard, see [Internet Sites](/user-guide/main-view/internet-sites/).
+
+## Add the monitor
+
+1. Click **+** in the header of the [Monitors](/user-guide/main-view/monitors/) section, or the **+** button in [Settings → Monitors](/user-guide/settings/monitors-settings/).
+2. On **Choose Monitor Type**, choose **Web Response**, then click **Next**.
+3. Fill in the setup page, described below.
+4. Click **Add**.
+
+| Setting | Description |
+|---------|-------------|
+| **Address** | The web address to measure, for example `https://example.com/status`. It must be an HTTPS address. When you type an address with no `https://`, PeakHour adds it. For an `http://` address, the page reads **Use an HTTPS address.** |
+| **Name** | The name of the monitor. It starts as the site's host name, for example **example.com**. Type a name to change it. |
+| **Interval** | How often PeakHour sends a request: from **Every minute** to **Every hour**. The default is every 5 minutes. |
+| **Download** | **Headers only** or **Full page**. See [Headers only or Full page](#headers-only-or-full-page). |
+| **Data** | The data that the monitor uses each day, for example **About 2.3 MB each day**. |
+| **Test** | Sends one request now and shows the time of each phase. |
+
+### Headers only or Full page
+
+- **Headers only** is the default. PeakHour stops the request when the headers of the answer arrive. It uses the least data.
+- **Full page** also downloads the page, up to 2 MB, and records the time to download it all as **Full page**.
+
+With **Full page** and no test, the **Data** row starts with **Up to**: it shows the most that the monitor can use, with a page of 2 MB. Click **Test** to measure the real size of the page. The estimate then starts with **About**.
+
+### How PeakHour sends each request
+
+- Each request uses a new connection, with no cookies and no cache. Each request then measures the DNS, the connection and the TLS again.
+- A request that gets no answer in 15 seconds fails with **Timeout**.
+- The requests identify themselves as `PeakHour/` and the version of the app. If your server blocks automated requests, allow this user agent.
+
+## Reading the card
+
+The card of a Web Response monitor shows the requests, not a line against time.
+
+- **The summary row** shows the **First byte** time of the last request. When the last request has a problem, the row shows its status too, for example **HTTP 503**.
+- **The bar under it** shows the phases of the last request, one colour for each phase, with the time of each phase.
+- **The bars below** show the recent requests, newest at the right. Each bar stacks the phases of one request. A red bar is a failed request. A short grey mark is a request that Low Data Mode paused. A hatched area has no data.
+
+Hover over a bar to see the time of the request and each phase. In **Full page** mode, the popup also shows the **Full page** time.
+
+Hover over the bars to show the toolbar: **Share Chart**, **Show History** and **Monitor Settings**. Double-click the bars to open the [History window](/user-guide/history-view/).
+
+### The status of a request
+
+| Card shows | Status light | What it means |
+|------------|--------------|---------------|
+| The **First byte** time only | Green | The site answered. |
+| **HTTP 403** or **HTTP 503**, in orange | Yellow | The server answered, but didn't serve the page. Many sites send these codes to block automated requests, or during maintenance. |
+| Another **HTTP** code in red, for example **HTTP 404** or **HTTP 500** | Red | The server answered with an error. |
+| **DNS failure**, **Connection failure**, **TLS failure**, **Timeout** or **Other failure**, in red | Red | The request failed. |
+| **Paused**, in grey | Yellow | Low Data Mode is on for this network, so PeakHour sent no request. |
+
+### Low Data Mode
+
+When your Mac's network is in Low Data Mode, PeakHour doesn't send Web Response requests. The card reads **Paused** in grey, and the monitor shows a warning. A paused request isn't a failure.
+
+To measure again, turn off **Low Data Mode** for the network in **System Settings → Wi-Fi** or **System Settings → Network**, in the details of the network.
+
+## History and CSV export
+
+To open the history of the monitor, double-click its bars, or click **Show History** in its toolbar. In the History window, Web Response monitors are in the **Wi-Fi and Web** group of the sidebar.
+
+The chart has one line for each phase: **First byte**, **DNS**, **Connect** and **TLS**, and **Full page** in **Full page** mode. Click a series in the legend to hide or show it.
+
+Hover over the chart to see the average of each phase in that period, with its range. The popup also shows the **Status** and the **Failure** of the worst request in that period, for example **OK** and **No failure**.
+
+**Export CSV…** gives a file with a **Date** column, then three columns for each phase, for example **First byte Avg (ms)**, **First byte Min (ms)** and **First byte Max (ms)**. Then come **Status Code**, **Status**, **Failure Code** and **Failure**. Dates are in UTC. See [History Window](/user-guide/history-view/).
+
+## Settings
+
+Select the monitor in [Settings → Monitors](/user-guide/settings/monitors-settings/). Web Response monitors have their own **Web Response** section in the list.
+
+The **Web Response** section of its settings shows the **Address**, the **Interval**, the **Download** mode and the **Data** for each day. Change **Interval** and **Download** there. The change applies at the next request. Once the monitor runs, the **Data** estimate uses the size of its real requests.
+
+### Notifications
+
+The **Web Response** section also has two switches:
+
+| Switch | Notifies you when |
+|--------|-------------------|
+| **Notify on Reachability Change** | The site does not serve the page, and again when it serves the page again. A failed request, **HTTP 403** and **HTTP 503** count as a failure. |
+| **Notify When Slow** | The time to the first byte is above the **Threshold** for 3 requests in a row, and again after 3 requests at or below it. The default threshold is 1,000 ms. A failed request does not count. |
+
+Both switches are off by default. A paused request in Low Data Mode, or a request while your Mac has no network, sends no notification. [Settings → Notifications](/user-guide/settings/notifications/#monitors) lists each monitor with a notification on.
+
+To change the address or the name, click **Edit…**. The setup page opens in a sheet. Click **Save** to keep the changes.
+
+To remove the monitor, select it and click **-**. This also deletes its history.
+
+:::note
+PeakHour shows the company logo of the site on the monitor, when [Company logos](/user-guide/settings/display/#company-logos) is on.
+:::
