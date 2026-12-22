@@ -99,6 +99,7 @@ export default defineConfig({
         Footer: './src/components/Footer.astro',
       },
       sidebar: [
+        { slug: 'whats-new-6-4' },
         { slug: 'whats-new-6-3' },
         { slug: 'whats-new-6-2' },
         { slug: 'whats-new-6-1' },

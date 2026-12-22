@@ -66,7 +66,9 @@ A router, switch or NAS monitor shows the logo of the maker of its device, not o
 
 To keep the symbol on one monitor, select the monitor in **Settings → Monitors**, click its icon, then choose **Symbol…**. Choose **Company Logo** to show the logo again. A symbol that you chose before PeakHour 6.3 stays.
 
-The logos need **Provider Lookup**. While it is off, the switch is grey and reads **Needs Provider Lookup**. For what the logo service receives, see [Provider Lookup](/user-guide/settings/isp-information/#what-goes-where). The setting syncs with [iCloud](/user-guide/settings/icloud/).
+When PeakHour finds no company logo for the site of a Web Response monitor, the monitor shows the site's own icon. PeakHour reads it from the page that the monitor already checks, and keeps it for a week. This also works for a site on your own network, such as a NAS.
+
+Company logos need **Provider Lookup**. While it is off, the switch reads **Site icons only**, and only the icons of Web Response sites show. For what the logo service receives, see [Provider Lookup](/user-guide/settings/isp-information/#what-goes-where). The setting syncs with [iCloud](/user-guide/settings/icloud/).
 
 The map of the [PeakHour Advisor](/user-guide/advisor/the-internet/#the-map) shows the logos of the sites too. The map needs only Provider Lookup, not this setting.
 
@@ -120,7 +122,7 @@ Click **Reset Thresholds…** to restore the defaults. Each monitor's minimum-la
 |---------|-------------|
 | **Appearance** | **System** follows the macOS appearance (System Settings → Appearance), or force **Light** or **Dark**. |
 | **Smooth Scrolling** | Slides the graph sideways smoothly using Core Animation. Uses more of your Mac's resources. |
-| **Enable Vibrancy** | The 'frosted glass' effect that lets colors behind the window bleed through — affects monitors and History windows. |
+| **Enable Vibrancy** | The 'frosted glass' effect that lets colors behind the window bleed through — affects monitors and History windows. With it off, the History window has a solid background and no chart cards. |
 
 :::note
 Changing **Appearance** or **Enable Vibrancy** requires restarting PeakHour. Vibrancy uses more resources to render, so turn it off to optimise battery or performance.
