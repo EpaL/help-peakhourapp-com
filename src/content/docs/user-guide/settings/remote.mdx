@@ -1,6 +1,6 @@
 ---
 title: "Remote"
-description: "See PeakHour on another device: PeakHour for iPhone on your network or through iCloud, and PeakHour Web in a browser."
+description: "See PeakHour on another device: live and historical data in PeakHour for iPhone, and PeakHour Web in a browser."
 sidebar:
   order: 27
 status: reviewed
@@ -10,69 +10,84 @@ The **Remote** settings let you see PeakHour on another device. There are three 
 
 | Way | Where it works | What you set up |
 |-----|----------------|-----------------|
-| [**PeakHour for iPhone**](#peakhour-for-iphone) | On your network | Pair the iPhone once with a QR code. |
-| [**Share History through iCloud**](#share-history-through-icloud) | Anywhere | Turn on one switch. |
+| [**Live Data**](#live-data) in PeakHour for iPhone | On the same network as your Mac | Pair the iPhone once with a code. |
+| [**Historical Data**](#historical-data) in PeakHour for iPhone | Anywhere | Turn on one switch. |
 | [**PeakHour Web**](#peakhour-web) | On your network, in a browser | Turn it on, and set a password. |
+
+All three are off until you turn them on.
 
 ## PeakHour for iPhone
 
-**PeakHour for iPhone** shows your dashboard on your iPhone, and runs room tests with your Mac. It connects to your Mac directly over your network.
+**PeakHour for iPhone** shows your Mac's dashboard on your iPhone or iPad. It has two switches, and you can use either one or both.
 
-![The PeakHour for iPhone section of the Remote settings, with one paired iPhone, the Pair an iPhone button and the Share History through iCloud switch](./remote-images/settings-remote-iphone.png)
-
-**Enable PeakHour for iPhone** — the switch next to the title. When it's on, the section lists your paired devices and shows **Pair an iPhone…**.
-
-### Pair an iPhone
-
-1. Turn on **Enable PeakHour for iPhone**.
-2. Click **Pair an iPhone…**. PeakHour shows a QR code and an 8-character code.
-3. Open PeakHour on your iPhone and scan the QR code, or type the code.
-
-Your iPhone and your Mac must be on the same network. A code works for 2 minutes. When it expires, click **New Code**.
-
-Each paired device shows its name and the date you paired it. Click **Remove** to unpair a device. It can then no longer read this Mac until you pair it again.
-
-:::note
-PeakHour for iPhone uses the PeakHour server on your Mac, so the server runs while this switch is on, even with PeakHour Web off. Each request from a paired device is signed with a key that only that device and your Mac hold.
+:::note[Coming soon]
+PeakHour for iPhone isn't in the App Store yet. These settings are ready for it.
 :::
 
-## Share History through iCloud
+![The PeakHour for iPhone section of the Remote settings, with the Live Data switch, one paired iPhone, the Pair an iPhone button and the Historical Data switch](./remote-images/settings-remote-iphone.png)
 
-**Share History through iCloud** lets PeakHour for iPhone show your Mac's status and history anywhere, also away from home. It needs no pairing, no open port and no VPN.
+Your Mac needs a PeakHour license or an active trial for both.
 
-When it's on, PeakHour saves a summary of your dashboard and the last 7 days of history to your iCloud about every 5 minutes, and soon after a status changes. PeakHour for iPhone reads it on any iPhone signed in to the same Apple Account. The switch works on its own: you don't have to turn on PeakHour for iPhone or PeakHour Web.
+### Live Data
 
-| Caption | What it means |
-|---------|---------------|
-| **Saved just now** | The last save worked. |
+**Live Data** sends your dashboard straight from your Mac to your iPhone, about every 5 seconds, while both are on the same network. It also lets the iPhone run room tests with your Mac.
+
+To pair an iPhone:
+
+1. Turn on **Live Data**.
+2. Click **Pair an iPhone…**. PeakHour shows a QR code and an 8-character code.
+3. On your iPhone, open the **Mac** tab in PeakHour. Tap **Scan QR Code**, or choose your Mac and type the code.
+
+A code works for 2 minutes. When it expires, click **New Code**.
+
+Each paired device shows its name and the date you paired it. Click **Remove** to unpair a device. It then can't read this Mac until you pair it again.
+
+:::note
+Live Data uses the PeakHour server on your Mac, so the server runs while this switch is on, even with PeakHour Web off. Each request from a paired device is signed with a key that only that device and your Mac hold.
+:::
+
+### Historical Data
+
+**Historical Data** shows your Mac's status and up to 7 days of history on your iPhone from anywhere, also away from home. It needs no pairing, no open port and no VPN, and it works with **Live Data** off.
+
+When it's on, PeakHour saves a summary to your iCloud about every 5 minutes, and soon after a status changes. Any iPhone or iPad signed in to the same Apple Account can show it.
+
+A line under the switch shows the state:
+
+| Text | What it means |
+|------|---------------|
+| **Saved just now** | The last save worked. Later, the line shows how long ago it was. |
 | **Sign in to iCloud** | This Mac isn't signed in to iCloud. |
-| **iCloud storage is full** | Free some iCloud storage, and the next save tries again. |
+| **iCloud storage is full** | Free some iCloud storage. PeakHour tries again within an hour. |
 | **Dashboard too large** | The summary is larger than iCloud allows. Remove some monitors or sites. |
 | **iCloud unavailable** | iCloud didn't accept the save. PeakHour tries again later. |
 
 The summary holds your Mac's name, its status, your latest measurements and the history: the grade, the delay to each hop, packet loss, jitter, incidents and speed tests. It's encrypted in iCloud, and only devices on your Apple Account can read it. It holds no passwords, no device addresses and no access point list. When you turn the switch off, PeakHour deletes the summary.
 
-When your Mac sleeps or quits, PeakHour for iPhone shows it as **Not active**.
+### Your Mac on your iPhone
 
-### Live and History on your iPhone
+A paired Mac has two pages in the **Mac** tab of PeakHour for iPhone:
 
-The Mac page in PeakHour for iPhone has two tabs:
+- **Live** shows your dashboard as it changes. When your iPhone isn't on the same network as your Mac, **Live** is dimmed.
+- **History** shows the last **24 Hours** or **7 Days**. The choice at the top applies to the whole page: the grade, latency, loss, jitter, incidents and speed tests. On the same network, the history comes straight from your Mac. Anywhere else, it comes from iCloud, so **Historical Data** must be on.
 
-- **Live** shows your dashboard every 5 seconds. It works when your iPhone is paired and on the same network as your Mac. Away from home, **Live** is greyed out.
-- **History** shows the last 24 hours or 7 days. At home it comes straight from your Mac. Away from home it comes from iCloud.
+A Mac that isn't paired shows its history only, with an invitation to pair for live data.
 
-The history comes from the Advisor. With the Advisor off, the iPhone shows the status but no history.
+The history comes from the [AI Advisor](/user-guide/advisor/), which needs macOS 26 or later on your Mac. With the Advisor off, the iPhone shows the status but no history.
+
+When your Mac sleeps, the iPhone shows it as **Asleep**. When your Mac hasn't saved anything for 15 minutes, for example because PeakHour isn't open, the iPhone shows **Not active**.
 
 ## PeakHour Web
 
-**PeakHour Web** shows your monitors in a web browser on another device — handy for a tablet or another computer.
+**PeakHour Web** shows your monitors in a web browser on another device — handy for a tablet or another computer. Before version 6.4, it was called PeakHour Remote.
 
-**Enable PeakHour Web** — starts the web server. Then open the **Address** under **Server** from a browser.
-
-### Access
+Turn on **Browser Access** to start it. Then open the **Address** from a browser.
 
 | Setting | Description |
 |---------|-------------|
+| **Address** | The URL for PeakHour Web in a browser (e.g. `http://192.168.1.13:8000/`), and whether the server is **Running**. If it can't start — for example, the port is already in use — the error is shown below. |
+| **Port** | The port of the server (default 8000). If another app uses it, choose a free port. PeakHour restarts the server when you change it. |
+| **Restart Server** | Restarts the server. |
 | **Restrict to this Mac only** | When on, PeakHour Web is reachable only from this Mac (`localhost`). Turn it off to let other devices on your network connect. |
 | **Require Authentication** | When on, a browser must give the **Username** and **Password** below. |
 | **Username** | The username for PeakHour Web. |
@@ -84,28 +99,19 @@ PeakHour Web uses plain HTTP. It uses Digest authentication, so your password is
 Don't open PeakHour Web to the internet. To use it away from home, we recommend a VPN. [Tailscale](https://tailscale.com) is a simple option: it makes a private, encrypted network between your devices, with no ports to open on your router.
 :::
 
-### Server
-
-| Field | Description |
-|-------|-------------|
-| **Status** | Whether the server is **Running**. If it can't start — for example, the port is already in use — the error is shown here. |
-| **Address** | The URL for PeakHour Web in a browser (e.g. `http://192.168.1.13:8000/`). |
-| **Port** | The port of the server (default 8000). If another app uses it, choose a free port and restart the server. |
-| **Restart Server** | Restarts the server. Use it after you change the port. |
-
 ## Using PeakHour Web
 
 PeakHour Web is a web app that works in most modern browsers. Its layout is responsive, sizing itself from a phone up to a desktop. Open the **Address** from the settings and PeakHour Web appears with two tabs — **Dashboard** and **Monitors**.
 
 ### Dashboard
 
-The **Dashboard** tab mirrors PeakHour's [Internet Dashboard](/user-guide/main-view/internet-dashboard/): the path from your Mac, through your router and ISP, out to the internet, with each hop's status and key measurements. When the [AI Advisor](/user-guide/advisor/) is enabled, its assessment of your connection appears below.
+The **Dashboard** tab mirrors PeakHour's [Internet Dashboard](/user-guide/main-view/internet-dashboard/): the path from your Mac, through your router and ISP, out to the internet, with each hop's status and key measurements. When the [AI Advisor](/user-guide/advisor/) is enabled, its assessment of your connection appears below. Under the summary, **Issues identified** lists up to 3 issues that hold back your grade, worst first, as in the main window. **Issues outside your network** lists the sites that don't respond. A grade of A or A+ lists no issues.
 
 Under the **Internet** row, each of your [Internet sites](/user-guide/main-view/internet-sites/) has its own row, in the order of your list. A row shows a status dot, the name of the site and its latency, with the host under it. A site with no reply reads **Not responding**, and a site with no result yet reads **Starting…**. A site with packet loss shows, for example, **Loss 3%**.
 
 <div class="img-sm">
 
-![The PeakHour Remote Dashboard tab — the hop list from Mac to internet, with the AI Advisor's analysis below](./remote-images/peakhour-remote-dashboard.png)
+![The PeakHour Web Dashboard tab — the hop list from Mac to internet, with the AI Advisor's analysis below](./remote-images/peakhour-remote-dashboard.png)
 
 </div>
 
@@ -115,9 +121,11 @@ The **Monitors** tab lists all your monitors in one **Monitors** section, in the
 
 The [Wi-Fi Signal](/user-guide/main-view/wifi-signal-monitor/) monitor shows the Tx rate, the SNR and the signal, each with a dot in the colour of its line. Its graph shows the last minute, with the Tx rate on the left scale and the SNR and the signal on the right scale. When your Mac is not on Wi-Fi, the card reads **Not connected**.
 
+A [Web Response](/user-guide/main-view/web-response-monitor/) monitor shows its time to the first byte. A note shows a problem, for example **HTTP 503**, **DNS failure** or **Paused**. Its graph shows one bar for each request, as in the main window.
+
 <div class="img-sm">
 
-![The PeakHour Remote Monitors tab — the Monitors section with the Internet Gateway graph expanded above the other monitors](./remote-images/peakhour-remote-monitors.png)
+![The PeakHour Web Monitors tab — the Monitors section with the Internet Gateway graph expanded above the other monitors](./remote-images/peakhour-remote-monitors.png)
 
 </div>
 
