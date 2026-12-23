@@ -74,7 +74,21 @@ The amount of data included in your quota (e.g. 2000 GB). Set it to `0` if you h
 
 Notifications alert you when your data usage reaches a threshold you specify. Click **Add Notification…** to create one, and add as many as you like — for example, alerts at 50%, 75%, and 100% of your quota.
 
-Each notification has a **Threshold** and an **Action**. A threshold can be a percentage of your quota or an absolute amount (in MB or GB); the action taken when it's reached is a macOS **Notification**. With a Peak / Off-Peak quota, you can set separate thresholds for each.
+Each notification has a **Threshold** and an **Action**. A threshold can be a percentage of your quota or an absolute amount (in MB or GB); the action taken when it's reached is a macOS **Notification** or a [**Script**](#run-a-script). With a Peak / Off-Peak quota, you can set separate thresholds for each.
+
+#### Run a script
+
+A usage alert can run a script when you reach its threshold.
+
+1. In **Settings → Usage**, set the alert's **Action** to **Script**.
+2. Click **Open Scripts Folder** and put your script in that folder. The script must be executable.
+3. Go back to PeakHour and choose it in the **Script** menu.
+
+The script runs once per usage period, or again if you change the threshold. If it can't start, you get the usual usage alert and a notification with the reason. Scripts don't sync between Macs, so put a copy on each one.
+
+:::note[Upgrading from 6.3 or earlier?]
+Move your script to the scripts folder and choose it again.
+:::
 
 ### Actions
 
